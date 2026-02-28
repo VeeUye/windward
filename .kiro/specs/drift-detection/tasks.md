@@ -6,7 +6,7 @@ This implementation plan breaks down the run readiness feature into discrete cod
 
 ## Tasks
 
-- [ ] 1. Set up project structure and core types
+- [x] 1. Set up project structure and core types
   - Create `src/lib/drift/` directory for drift detection logic
   - Define TypeScript interfaces for WorkoutRun, DriftAnalysisResult, BioFailureResult, LockoutStatus
   - Define IntendedIntensity and SyncStatus types
