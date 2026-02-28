@@ -395,6 +395,28 @@ export async function POST(request: Request) {
 }
 ```
 
+## Git Commit Preferences
+
+- **Always use single-line commit messages** (no multi-line commits with bodies)
+- Follow Conventional Commits format: `<type>: <description>`
+- **Types:**
+  - `feat:` - New feature or functionality
+  - `fix:` - Bug fix
+  - `refactor:` - Code refactoring without changing functionality
+  - `style:` - UI/visual changes (CSS, styling, layout, design)
+  - `test:` - Adding or updating tests
+  - `chore:` - Maintenance tasks, dependencies, config changes
+  - `docs:` - Documentation changes
+  - `perf:` - Performance improvements
+- Keep descriptions concise and descriptive
+- Examples:
+  - `feat: add drift detection calculator with RPE validation`
+  - `fix: correct lockout expiration time calculation`
+  - `refactor: simplify bio-failure detection logic`
+  - `style: update workout form layout and button colors`
+  - `chore: add drift detection spec with requirements and design`
+- Avoid verbose commit bodies - keep everything in the single line
+
 ## Usage
 
 - Reference this document during all code generation and review
