@@ -4,6 +4,15 @@
 
 This implementation plan breaks down the run readiness feature into discrete coding tasks. Each task builds incrementally on previous work, with testing integrated throughout to catch errors early. The implementation follows offline-first PWA architecture with IndexedDB for local storage and background sync for cloud persistence.
 
+## Development Workflow
+
+After completing each task or logical unit of work:
+1. Run tests to verify implementation: `npm test -- --run`
+2. Stage changes: `git add -A`
+3. Commit with conventional format: `git commit -m "type: description"`
+4. Use commit types: `feat:` (new features), `fix:` (bug fixes), `test:` (test updates), `refactor:` (code refactoring)
+5. Include requirement references in commit message body when applicable
+
 ## Tasks
 
 - [x] 1. Set up project structure and core types
