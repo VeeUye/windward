@@ -395,6 +395,70 @@ export async function POST(request: Request) {
 }
 ```
 
+## Component Structure and Organization
+
+### Atomic Design Principles
+
+This project follows Atomic Design methodology for component organization:
+
+- **Atoms:** Basic building blocks (buttons, inputs, labels)
+- **Molecules:** Simple combinations of atoms (form fields, search bars)
+- **Organisms:** Complex UI components (forms, navigation, cards)
+- **Templates:** Page-level layouts without real content
+- **Pages:** Specific instances of templates with real content
+
+### Component File Structure
+
+Each component must follow this standardized structure:
+
+```
+ComponentName/
+├── index.tsx              # Main component file
+├── styles.module.scss     # Component styles (CSS Modules)
+├── index.test.tsx         # Unit and integration tests
+├── index.stories.tsx      # Storybook stories
+├── test-data.ts           # Mock data for testing
+└── helpers.ts             # Component-specific utilities (if necessary)
+```
+
+**File Requirements:**
+
+- `index.tsx` - Default export of the component, TypeScript with proper typing
+- `styles.module.scss` - SCSS modules for scoped styling
+- `index.test.tsx` - Vitest + React Testing Library tests
+- `index.stories.tsx` - Storybook stories for component documentation
+- `test-data.ts` - Centralized test fixtures and mock data
+- `helpers.ts` - Optional, only when component needs isolated utility functions
+
+**Example Structure:**
+
+```
+src/components/
+├── atoms/
+│   ├── Button/
+│   │   ├── index.tsx
+│   │   ├── styles.module.scss
+│   │   ├── index.test.tsx
+│   │   ├── index.stories.tsx
+│   │   └── test-data.ts
+│   └── Input/
+├── molecules/
+│   └── FormField/
+├── organisms/
+│   └── WorkoutLogForm/
+└── templates/
+    └── DashboardLayout/
+```
+
+### Component Best Practices
+
+- Keep components small and focused on a single responsibility
+- Use TypeScript interfaces for props
+- Export types alongside components
+- Prefer composition over inheritance
+- Use CSS Modules for styling to avoid global namespace pollution
+- Co-locate tests and stories with components
+
 ## Git Commit Preferences
 
 - **Always use single-line commit messages** (no multi-line commits with bodies)
