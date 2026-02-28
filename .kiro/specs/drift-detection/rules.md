@@ -76,6 +76,40 @@ Standard happy-path tests are insufficient. For every function, tests must cover
 - [ ] CI uses frozen installs (`npm ci` or equivalent)
 - [ ] `npm audit` run regularly; high/critical issues fixed or explicitly accepted
 
+#### Dependency Vetting Protocol
+
+Before installing any new dependency, follow this protocol to minimize supply chain attacks:
+
+1. **Search & Verify**: Check package reputation on [npm-advisor](https://npm-advisor.com/) or [Socket.dev](https://socket.dev/)
+   - Review package score, maintenance status, and security alerts
+   - Check download statistics and community adoption
+   - Verify package has active maintainers
+
+2. **No Typosquatting**: Double-check spelling against official documentation
+   - Example: `lodash` (correct) vs `lowdash` (typosquat)
+   - Verify package name matches official repository
+   - Check npm page for official links
+
+3. **Audit First**: Test security impact before full installation
+   ```bash
+   npm install [package] --package-lock-only
+   npm audit
+   ```
+   - Review audit results for vulnerabilities
+   - Check transitive dependencies for issues
+   - Only proceed if audit is clean or risks are acceptable
+
+4. **Prefer Native APIs**: Reduce attack surface by using built-in functionality
+   - Use native `fetch` instead of `axios` or `node-fetch`
+   - Use native `crypto` instead of small crypto utilities
+   - Use native `URL` and `URLSearchParams` instead of query string libraries
+   - Evaluate if the dependency is truly necessary
+
+5. **Minimal Dependencies**: Question every addition
+   - Can this be implemented in-house with minimal code?
+   - Does this package do one thing well, or is it bloated?
+   - What is the total size of the package and its dependencies?
+
 ### Framework-Specific (Next.js)
 
 - [ ] Secrets only in Server Components, Route Handlers, or server-side env
