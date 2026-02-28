@@ -40,41 +40,43 @@ Standard happy-path tests are insufficient. For every function, tests must cover
 
 ## Frontend Security Rules
 
+These are guidelines to follow during development. Review this checklist before and after implementing any frontend code.
+
 ### Input Validation and Sanitization
 
-- [ ] All user input (RPE values, workout types) validated before use
-- [ ] No unsanitized data rendered as HTML (no `dangerouslySetInnerHTML` with user data)
-- [ ] URLs validated before use in links or redirects; reject `javascript:` and unsafe `data:`
-- [ ] No `eval()`, `new Function()`, or dynamic script execution with user input
+- All user input (RPE values, workout types) validated before use
+- No unsanitized data rendered as HTML (no `dangerouslySetInnerHTML` with user data)
+- URLs validated before use in links or redirects; reject `javascript:` and unsafe `data:`
+- No `eval()`, `new Function()`, or dynamic script execution with user input
 
 ### Secrets and Authentication
 
-- [ ] No secrets in source code or committed env files
-- [ ] No secrets in client-exposed config (`NEXT_PUBLIC_*`, `VITE_*`)
-- [ ] Tokens stored in memory or HttpOnly cookies (not localStorage for sensitive data)
-- [ ] Exception: Offline-first PWA sync queues may require secure token storage in IndexedDB, provided strict CSP is enforced
-- [ ] Tokens sent in `Authorization` header, never in query params
-- [ ] Cookies use `Secure`, `SameSite=Strict/Lax`, and `HttpOnly` for auth
+- No secrets in source code or committed env files
+- No secrets in client-exposed config (`NEXT_PUBLIC_*`, `VITE_*`)
+- Tokens stored in memory or HttpOnly cookies (not localStorage for sensitive data)
+- Exception: Offline-first PWA sync queues may require secure token storage in IndexedDB, provided strict CSP is enforced
+- Tokens sent in `Authorization` header, never in query params
+- Cookies use `Secure`, `SameSite=Strict/Lax`, and `HttpOnly` for auth
 
 ### Data Protection
 
-- [ ] No logging of tokens, passwords, or PII to Sentry or analytics
-- [ ] Sensitive data cleared on logout
-- [ ] No PII in query params (leak via Referer, history, logs)
-- [ ] User IDs anonymized or hashed in Sentry events where appropriate
+- No logging of tokens, passwords, or PII to Sentry or analytics
+- Sensitive data cleared on logout
+- No PII in query params (leak via Referer, history, logs)
+- User IDs anonymized or hashed in Sentry events where appropriate
 
 ### Network Security
 
-- [ ] All API calls over HTTPS only
-- [ ] CSRF protection for state-changing requests with cookie-based auth
-- [ ] CORS not disabled for convenience
-- [ ] Certificate validation enabled in production
+- All API calls over HTTPS only
+- CSRF protection for state-changing requests with cookie-based auth
+- CORS not disabled for convenience
+- Certificate validation enabled in production
 
 ### Dependencies
 
-- [ ] Lockfiles committed (package-lock.json, yarn.lock)
-- [ ] CI uses frozen installs (`npm ci` or equivalent)
-- [ ] `npm audit` run regularly; high/critical issues fixed or explicitly accepted
+- Lockfiles committed (package-lock.json, yarn.lock)
+- CI uses frozen installs (`npm ci` or equivalent)
+- `npm audit` run regularly; high/critical issues fixed or explicitly accepted
 
 #### Dependency Vetting Protocol
 
@@ -112,10 +114,10 @@ Before installing any new dependency, follow this protocol to minimize supply ch
 
 ### Framework-Specific (Next.js)
 
-- [ ] Secrets only in Server Components, Route Handlers, or server-side env
-- [ ] Client components use only `NEXT_PUBLIC_*` variables
-- [ ] No redirect to user-controlled URLs (open redirect prevention)
-- [ ] Server Actions validate all inputs server-side
+- Secrets only in Server Components, Route Handlers, or server-side env
+- Client components use only `NEXT_PUBLIC_*` variables
+- No redirect to user-controlled URLs (open redirect prevention)
+- Server Actions validate all inputs server-side
 
 ### Frontend "Never Do" List
 
@@ -129,87 +131,89 @@ Before installing any new dependency, follow this protocol to minimize supply ch
 
 ## Backend Security Rules
 
+These are guidelines to follow during development. Review this checklist before and after implementing any backend code.
+
 ### Input Validation
 
-- [ ] All API inputs validated with schema validation library (Zod, Yup, Joi)
-- [ ] Numeric inputs validated for type, range, and format (integers vs floats)
-- [ ] String inputs validated for length, format, and allowed characters
-- [ ] Enum values validated against allowed set
-- [ ] Timestamps validated as valid dates (not in future unless allowed, not too old)
-- [ ] Reject requests with unexpected or extra fields (strict schema validation)
-- [ ] Array inputs validated for max length (prevent DoS)
+- All API inputs validated with schema validation library (Zod, Yup, Joi)
+- Numeric inputs validated for type, range, and format (integers vs floats)
+- String inputs validated for length, format, and allowed characters
+- Enum values validated against allowed set
+- Timestamps validated as valid dates (not in future unless allowed, not too old)
+- Reject requests with unexpected or extra fields (strict schema validation)
+- Array inputs validated for max length (prevent DoS)
 
 ### Authentication and Authorization
 
-- [ ] All API routes require authentication (except explicitly public endpoints)
-- [ ] User identity verified from session/token, not from request body
-- [ ] Users can only access their own data (userId validation on every query)
-- [ ] No privilege escalation vulnerabilities
-- [ ] Session tokens validated and not expired
-- [ ] API keys rotated regularly and stored in secrets manager
+- All API routes require authentication (except explicitly public endpoints)
+- User identity verified from session/token, not from request body
+- Users can only access their own data (userId validation on every query)
+- No privilege escalation vulnerabilities
+- Session tokens validated and not expired
+- API keys rotated regularly and stored in secrets manager
 
 ### Database Security
 
-- [ ] Parameterized queries or ORM used exclusively (no SQL injection)
-- [ ] Database credentials stored in server-side environment variables only
-- [ ] Connection strings never logged or exposed in errors
-- [ ] Database user has minimal required permissions
-- [ ] Indexes created on frequently queried fields (userId, timestamp)
-- [ ] Soft deletes used for sensitive data (audit trail)
-- [ ] Database backups encrypted and access-controlled
+- Parameterized queries or ORM used exclusively (no SQL injection)
+- Database credentials stored in server-side environment variables only
+- Connection strings never logged or exposed in errors
+- Database user has minimal required permissions
+- Indexes created on frequently queried fields (userId, timestamp)
+- Soft deletes used for sensitive data (audit trail)
+- Database backups encrypted and access-controlled
 
 ### Rate Limiting and DoS Protection
 
-- [ ] Rate limiting on all state-changing endpoints (POST, PUT, DELETE)
-- [ ] Rate limiting on expensive read operations
-- [ ] Per-user rate limits enforced
-- [ ] Maximum query range limits (e.g., 90 days max for history queries)
-- [ ] Pagination required for large result sets
-- [ ] Request size limits enforced
-- [ ] Timeout limits on all operations
+- Rate limiting on all state-changing endpoints (POST, PUT, DELETE)
+- Rate limiting on expensive read operations
+- Per-user rate limits enforced
+- Maximum query range limits (e.g., 90 days max for history queries)
+- Pagination required for large result sets
+- Request size limits enforced
+- Timeout limits on all operations
 
 ### Data Integrity
 
-- [ ] Timestamps validated (not in future unless allowed, reasonable past range)
-- [ ] Duplicate prevention (unique constraints or application-level checks)
-- [ ] Atomic operations for state changes (use transactions)
-- [ ] Transaction rollback on partial failures
-- [ ] Optimistic locking for concurrent updates
-- [ ] Data consistency checks before and after operations
+- Timestamps validated (not in future unless allowed, reasonable past range)
+- Duplicate prevention (unique constraints or application-level checks)
+- Atomic operations for state changes (use transactions)
+- Transaction rollback on partial failures
+- Optimistic locking for concurrent updates
+- Data consistency checks before and after operations
 
 ### Error Handling
 
-- [ ] No sensitive data in error responses (no stack traces to client)
-- [ ] Generic error messages to client ("Invalid input", "Unauthorized")
-- [ ] Detailed errors logged server-side only
-- [ ] No database schema details leaked in errors
-- [ ] No internal paths or file names in error messages
-- [ ] Error codes used for client error handling
+- No sensitive data in error responses (no stack traces to client)
+- Generic error messages to client ("Invalid input", "Unauthorized")
+- Detailed errors logged server-side only
+- No database schema details leaked in errors
+- No internal paths or file names in error messages
+- Error codes used for client error handling
 
 ### Secrets Management
 
-- [ ] All secrets in environment variables or secrets manager
-- [ ] No secrets in source code, comments, or committed files
-- [ ] No secrets in logs or error messages
-- [ ] Secrets rotated regularly
-- [ ] Different secrets for dev/staging/production
+- All secrets in environment variables or secrets manager
+- No secrets in source code, comments, or committed files
+- No secrets in logs or error messages
+- Secrets rotated regularly
+- Different secrets for dev/staging/production
 
 ### Logging and Monitoring
 
-- [ ] No PII in logs without explicit consent and retention policy
-- [ ] User IDs hashed or anonymized in logs where possible
-- [ ] Audit trail for sensitive operations (lockout activations, data deletions)
-- [ ] Sentry configured with beforeSend to scrub sensitive data
-- [ ] Log retention policy defined and enforced
+- No PII in logs without explicit consent and retention policy
+- User IDs hashed or anonymized in logs where possible
+- Audit trail for sensitive operations (lockout activations, data deletions)
+- Sentry configured with beforeSend to scrub sensitive data
+- Log retention policy defined and enforced
 
 ### API Security
 
-- [ ] CORS configured with specific allowed origins (not wildcard `*`)
-- [ ] Security headers set (X-Content-Type-Options, X-Frame-Options, CSP, HSTS)
-- [ ] Content-Type validation (reject unexpected content types)
-- [ ] Request timeout limits enforced
-- [ ] HTTPS only in production
-- [ ] TLS 1.2+ required
+- CORS configured with specific allowed origins (not wildcard `*`)
+- Security headers set (X-Content-Type-Options, X-Frame-Options, CSP, HSTS)
+- Content-Type validation (reject unexpected content types)
+- Request timeout limits enforced
+- HTTPS only in production
+- TLS 1.2+ required
 
 ### Backend "Never Do" List
 
